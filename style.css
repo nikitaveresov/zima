@@ -1,0 +1,114 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: url(z.jpg) no-repeat top center;
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  overflow: hidden;
+}
+
+.card {
+  background: url(ny.png) no-repeat top center;
+  background-size: cover; /* важно, чтобы картинка заполняла карточку */
+  width: 600px;
+  height: 600px;
+  border-radius: 50%; /* для круга лучше 50%, а не 600px */
+  border: 20px solid white;
+  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
+  position: relative;
+  margin: 50px auto;
+  overflow: hidden;
+  transform: scale(0) rotate(360deg);
+  opacity: 0;
+  animation-name: start;
+  animation-delay: 0.5s;
+  animation-duration: 2s;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+}
+
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.snowflake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  will-change: transform, opacity;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* Снежинки: разные размеры, позиции и длительности для эффекта случайности */
+.snowflake:nth-child(1)  { width: 6px; height: 6px; left: 10vw; animation: fall 3s linear infinite; }
+.snowflake:nth-child(2)  { width: 8px; height: 8px; left: 20vw; animation: fall 4s linear infinite; }
+.snowflake:nth-child(3)  { width: 4px; height: 4px; left: 35vw; animation: fall 2.5s linear infinite; }
+.snowflake:nth-child(4)  { width: 7px; height: 7px; left: 50vw; animation: fall 3.5s linear infinite; }
+.snowflake:nth-child(5)  { width: 5px; height: 5px; left: 65vw; animation: fall 2s linear infinite; }
+.snowflake:nth-child(6)  { width: 9px; height: 9px; left: 80vw; animation: fall 4.5s linear infinite; }
+.snowflake:nth-child(7)  { width: 3px; height: 3px; left: 10vw; animation: fall 3s linear infinite; }
+.snowflake:nth-child(8)  { width: 6px; height: 6px; left: 25vw; animation: fall 2.8s linear infinite; }
+.snowflake:nth-child(9)  { width: 8px; height: 8px; left: 40vw; animation: fall 3.8s linear infinite; }
+.snowflake:nth-child(10) { width: 5px; height: 5px; left: 55vw; animation: fall 2.2s linear infinite; }
+.snowflake:nth-child(11) { width: 7px; height: 7px; left: 70vw; animation: fall 3.3s linear infinite; }
+.snowflake:nth-child(12) { width: 4px; height: 4px; left: 85vw; animation: fall 2.7s linear infinite; }
+.snowflake:nth-child(13) { width: 9px; height: 9px; left: 15vw; animation: fall 4.2s linear infinite; }
+.snowflake:nth-child(14) { width: 6px; height: 6px; left: 30vw; animation: fall 3.1s linear infinite; }
+.snowflake:nth-child(15) { width: 8px; height: 8px; left: 90vw; animation: fall 3.9s linear infinite; }
+
+.title_text {
+  text-align: center;
+  color: #ffffff;
+  font-size: 60px;
+  text-shadow: 2px 2px 2px rgb(81, 80, 80);
+  position: absolute;
+  top: 302px;
+  right: 30%;
+  transform-origin: center;
+  transform: scale(0) translateY(700px);
+  animation-name: title;
+  animation-delay: 1s;
+  animation-duration: 2s;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+@keyframes start {
+  0% {
+    transform: scale(0) rotate(360deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes title {
+  0% {
+    transform: scale(0) translateY(700px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
